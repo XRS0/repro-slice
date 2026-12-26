@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">One changed value isolates the type</title>
+  <desc id="desc">Two candidate JSONL inputs differ only by the quotes around 2. A numeric first row and string second row predict a type conflict. Both rows in the control are numeric. Neither outcome has been observed.</desc>
+  <defs>
+    <linearGradient id="ocean" x2="1" y2="1">
+      <stop stop-color="#102c46"/>
+      <stop offset="1" stop-color="#061427"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#699ebc" opacity=".17"/>
+    </pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill:#f3f9ff; font-size:22px }
+      .label { font-size:16px; font-weight:600; letter-spacing:2.2px; fill:#b4cfe4 }
+      .code { font:600 22px 'SFMono-Regular', Consolas, monospace }
+      .heading { font-size:30px; font-weight:600 }
+      .muted { font-size:19px; fill:#b4cfe4 }
+      .bold { font-size:24px; font-weight:600 }
+      .mint { fill:#74f1dc }
+      .gold { fill:#ffcf80 }
+      .wire { fill:none; stroke:#7ddbcf; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+      .warm { stroke:#ffcf80 }
+      .center { text-anchor:middle }
+    </style>
+  </defs>
+  <rect width="1200" height="420" rx="18" fill="url(#ocean)"/>
+  <rect width="1200" height="420" rx="18" fill="url(#grid)"/>
+  <text x="46" y="52" class="heading">One changed value isolates the type</text>
+  <text x="1154" y="50" text-anchor="end" class="label">JSONL  /  PROPOSED PAIR</text>
+  <path d="M46 78H1154" stroke="#37516b"/>
+  <g>
+    <rect x="46" y="108" width="503" height="226" rx="13" fill="#172c41" stroke="#6b5b4b"/>
+    <rect x="651" y="108" width="503" height="226" rx="13" fill="#102f42" stroke="#286c74"/>
+    <text x="76" y="146" class="label gold">CANDIDATE  /  MIXED TYPES</text>
+    <text x="681" y="146" class="label mint">CONTROL  /  NUMBERS ONLY</text>
+    <path d="M76 164H519M681 164H1124" stroke="#3d596f"/>
+    <g class="muted">
+      <text x="76" y="197">01</text>
+      <text x="76" y="243">02</text>
+      <text x="681" y="197">01</text>
+      <text x="681" y="243">02</text>
+    </g>
+    <g class="code">
+      <text x="128" y="197">{"a/b":1}</text>
+      <text x="128" y="243">{"a/b":<tspan class="gold">"2"</tspan>}</text>
+      <text x="733" y="197">{"a/b":1}</text>
+      <text x="733" y="243">{"a/b":<tspan class="mint">2</tspan>}</text>
+    </g>
+    <g class="muted" text-anchor="end">
+      <text x="519" y="197">number</text>
+      <text x="519" y="243" class="gold">string</text>
+      <text x="1124" y="197">number</text>
+      <text x="1124" y="243" class="mint">number</text>
+    </g>
+    <path d="M76 266H519M681 266H1124" stroke="#3d596f"/>
+    <text x="76" y="307" class="muted">Predicted</text>
+    <text x="519" y="307" text-anchor="end" class="bold gold">Type conflict</text>
+    <text x="681" y="307" class="muted">Predicted</text>
+    <text x="1124" y="307" text-anchor="end" class="bold mint">No type conflict</text>
+  </g>
+  <path d="M568 232H632m-9 -9 9 9-9 9" class="wire"/>
+  <text x="600" y="208" class="code center"><tspan class="gold">"2"</tspan> / <tspan class="mint">2</tspan></text>
+  <circle cx="58" cy="377" r="8" fill="none" stroke="#b4cfe4" stroke-width="2"/>
+  <text x="83" y="384" class="muted">Only the quotes on line 2 change. Neither outcome has been observed.</text>
+</svg>

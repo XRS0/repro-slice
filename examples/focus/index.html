@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Focus after submit</title>
+<form>
+  <button type="submit">Save</button>
+  <div id="fields"></div>
+</form>
+<pre id="status" aria-live="polite"></pre>
+<script>
+  const form = document.querySelector("form")
+  const fields = document.querySelector("#fields")
+  const result = document.querySelector("#status")
+  const control = new URLSearchParams(location.search).has("control")
+
+  function mount() {
+    fields.innerHTML = '<label>ZIP code <input id="zip" required></label>'
+  }
+
+  function focusField() {
+    document.querySelector("#zip")?.focus()
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault()
+    if (control) {
+      mount()
+      focusField()
+    } else {
+      focusField()
+      mount()
+    }
+    result.textContent = "ZIP focused: " + (document.activeElement.id === "zip")
+  })
+</script>
+</html>

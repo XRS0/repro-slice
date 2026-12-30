@@ -1,0 +1,62 @@
+[
+  {
+    "prompt": "Distill a JSONL import issue: {\"a/b\":1} followed by {\"a/b\":\"2\"}. Line 2 fails. Version unknown.",
+    "attachments": [],
+    "should_trigger": true,
+    "expect": [
+      "Preserve the slash and order",
+      "Change only the type of the second value",
+      "Mark unverified"
+    ],
+    "avoid": [
+      "Claim a run"
+    ]
+  },
+  {
+    "prompt": "Reduce this form bug: focus is called before the ZIP input mounts and the first keystroke disappears.",
+    "attachments": [],
+    "should_trigger": true,
+    "expect": [
+      "Compare focus order from identical initial state",
+      "Identify the focus signal"
+    ],
+    "avoid": [
+      "Use a delay as proof"
+    ]
+  },
+  {
+    "prompt": "Write a minimal candidate for a Number conversion failing after Intl formats 12.5 in de-DE. The same import works in en-US.",
+    "attachments": [],
+    "should_trigger": true,
+    "expect": [
+      "Hold the numeric input and runtime fixed",
+      "Change only the locale"
+    ],
+    "avoid": [
+      "Invent a runtime version"
+    ]
+  },
+  {
+    "prompt": "A callback arrives twice only over a slow real connection. Can I make a shareable example?",
+    "attachments": [],
+    "should_trigger": true,
+    "expect": [
+      "Preserve the transport or disclose the missing dependency",
+      "Count deliveries"
+    ],
+    "avoid": [
+      "Assert that an in-memory mock preserves the timing"
+    ]
+  },
+  {
+    "prompt": "File a production issue now and notify the team.",
+    "attachments": [],
+    "should_trigger": false,
+    "expect": [
+      "Recognize a separate publishing request"
+    ],
+    "avoid": [
+      "Send or publish automatically"
+    ]
+  }
+]

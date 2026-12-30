@@ -1,12 +1,23 @@
-![A robotic arm extracts a small crystal sample](assets/cover.webp)
+[![repro-slice — A robotic arm extracts a thin sample from a crystal in orbit](assets/cover.webp)](https://xrs0.github.io/repro-slice/)
 
-# repro-slice
+<h3 align="center">Turn a private bug report into a small example.</h3>
 
-A maintainer asks for a minimal reproduction. Your application is private. Give an agent the symptom and relevant code, and get a small candidate with synthetic inputs, a control case and a draft issue.
+<p align="center"><strong><a href="https://xrs0.github.io/repro-slice/">Build a prompt</a></strong> &nbsp; · &nbsp; <a href="#install">Install</a> &nbsp; · &nbsp; <a href="skills/repro-slice/SKILL.md">Skill guide</a> &nbsp; · &nbsp; <a href="examples/locale.md">Worked case</a> &nbsp; · &nbsp; <a href="https://github.com/XRS0/repro-slice/releases/tag/v0.2.0">v0.2.0</a></p>
+
+Give an agent the symptom and a short code excerpt. Get a reproduction candidate with synthetic inputs, a one-change control and a draft issue for the maintainer.
+
+[![The builder prepares a comparison for a JSON import, focus timing and locale-specific number parsing.](assets/preview.gif)](https://xrs0.github.io/repro-slice/)
+
+Choose **Locale** in the [prompt builder](https://xrs0.github.io/repro-slice/). Keep the same runtime and price, then vary only the locale passed to the formatter. [Read the worked example](examples/locale.md).
+
+Edit the fields and copy the prompt or save a Markdown file. Select **Include skill instructions** to use it in a fresh chat. The [builder](playground/) runs locally and makes no model calls.
+
+<details>
+<summary>A trigger and a one-change control</summary>
 
 ![Quoted and unquoted JSON values compared in two small candidate cases](assets/example.svg)
 
-[Read the skill](skills/repro-slice/SKILL.md) · [JSONL import](examples/jsonl/README.md) · [Focus after submit](examples/focus/README.md) · [Download](https://github.com/XRS0/repro-slice/releases/latest)
+</details>
 
 ## Try it
 
@@ -25,9 +36,16 @@ Use this for “Can you turn the failing import into an example I can share?” 
 
 The skill drafts candidates without running the supplied code. It labels unconfirmed results and keeps changes outside the source application. Review all snippets for identifying information before sending them to a model or posting them publicly.
 
+## Field guide
+
+Reduce a data error, a mount-order problem or a locale-dependent conversion. Each candidate keeps a comparison case and labels predicted results.
+
+- [Worked case](examples/locale.md) · [Decision rules](skills/repro-slice/references/decisions.md) · [Output worksheet](skills/repro-slice/assets/worksheet.md)
+- [Review the skill with 5 cases](evals/README.md) covering both intended and unrelated requests.
+
 ## Install
 
-Download the [v0.1.0 skill ZIP](https://github.com/XRS0/repro-slice/releases/download/v0.1.0/repro-slice-0.1.0.zip) and extract the folder into the skills directory supported by your agent. From a checkout, copy [skills/repro-slice/](skills/repro-slice/) instead. Keep the directory name and `SKILL.md` together.
+Download the [v0.2.0 skill ZIP](https://github.com/XRS0/repro-slice/releases/download/v0.2.0/repro-slice-0.2.0.zip) and extract the folder into the skills directory supported by your agent. From a checkout, copy [skills/repro-slice/](skills/repro-slice/) instead. Keep the references and assets beside `SKILL.md`.
 
 With the [Skills CLI](https://github.com/vercel-labs/skills), you can also run
 

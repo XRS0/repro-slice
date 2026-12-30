@@ -2,7 +2,7 @@
 
 <h3 align="center">Turn a private bug report into a small example.</h3>
 
-<p align="center"><strong><a href="https://xrs0.github.io/repro-slice/">Build a prompt</a></strong> &nbsp; · &nbsp; <a href="#install">Install</a> &nbsp; · &nbsp; <a href="skills/repro-slice/SKILL.md">Skill guide</a> &nbsp; · &nbsp; <a href="examples/locale.md">Worked case</a> &nbsp; · &nbsp; <a href="https://github.com/XRS0/repro-slice/releases/tag/v0.2.0">v0.2.0</a></p>
+<p align="center"><strong><a href="https://xrs0.github.io/repro-slice/">Build a prompt</a></strong> &nbsp; · &nbsp; <a href="https://github.com/XRS0/repro-slice/releases/download/v0.2.0/repro-slice.html">Offline HTML</a> &nbsp; · &nbsp; <a href="#install">Install</a> &nbsp; · &nbsp; <a href="skills/repro-slice/SKILL.md">Skill guide</a> &nbsp; · &nbsp; <a href="examples/locale.md">Worked case</a> &nbsp; · &nbsp; <a href="https://github.com/XRS0/repro-slice/releases/tag/v0.2.0">v0.2.0</a></p>
 
 Give an agent the symptom and a short code excerpt. Get a reproduction candidate with synthetic inputs, a one-change control and a draft issue for the maintainer.
 
